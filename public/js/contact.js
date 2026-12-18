@@ -1,3 +1,6 @@
+// Record when the form loaded so the server can spot instant bot submissions
+document.getElementById('formLoadedAt').value = Date.now();
+
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
