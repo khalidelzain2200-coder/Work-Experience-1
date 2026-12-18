@@ -16,15 +16,15 @@ app.post('/contact', (req, res) => {
 
   // Spam checks: silently drop the submission but send back the normal response
   const website = String(req.body.website || '').trim();
-  const loadedAt = Number(String(req.body.formLoadedAt || '').trim());
-  const timeOnPage = Date.now() - loadedAt;
+  // formLoadedAt is the elapsed time in ms, measured on the visitor's clock
+  const elapsed = Number(String(req.body.formLoadedAt || '').trim());
 
   const honeypotFilled = website !== '';
   const badTiming =
     String(req.body.formLoadedAt || '').trim() === '' ||
-    !Number.isFinite(loadedAt) ||
-    timeOnPage < 0 ||
-    timeOnPage <= 3000;
+    !Number.isFinite(elapsed) ||
+    elapsed < 0 ||
+    elapsed < 3000;
 
   if (honeypotFilled || badTiming) {
     return res.json({ ok: true });
