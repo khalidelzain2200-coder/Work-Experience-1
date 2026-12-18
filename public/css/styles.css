@@ -809,3 +809,34 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Responsive fixes for the homepage */
+
+@media (max-width: 980px) {
+  .site-header--home .container,
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+  }
+
+  .site-header--home .nav-links {
+    gap: 8px 28px;
+  }
+
+  .site-header--home .nav-links li {
+    min-width: auto;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+
+  .hero-media {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .playbook-grid {
+    grid-template-columns: 1fr;
+  }
+}
