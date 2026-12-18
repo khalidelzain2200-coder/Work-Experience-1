@@ -667,6 +667,15 @@ img {
   resize: vertical;
 }
 
+/* Hide the spam-trap field from people, but keep it in the page for bots */
+.contact-form .honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form-status {
   margin-top: 16px;
   font-weight: 700;
