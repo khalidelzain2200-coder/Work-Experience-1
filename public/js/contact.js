@@ -1,5 +1,5 @@
-// Record when the form loaded so the server can spot instant bot submissions
-document.getElementById('formLoadedAt').value = Date.now();
+// Record when the form loaded so we can measure how long the visitor stayed
+const formLoadedAt = Date.now();
 
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
@@ -13,6 +13,8 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
+  // Send elapsed time from the visitor's clock only, so server clock differences cannot drop a real message
+  data.formLoadedAt = String(Date.now() - formLoadedAt);
 
   try {
     const response = await fetch('/contact', {
